@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/engrave-music/dyn",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:engrave-music/dyn"
+  ],
+  "versions": [
+    "0.1.0"
+  ],
+  "yanked_versions": {}
+}
