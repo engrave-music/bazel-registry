@@ -1,0 +1,22 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "asio",
+    hdrs = [
+        "asio/include/asio.hpp",
+    ] + glob([
+        "asio/include/asio/**/*.hpp",
+        "asio/include/asio/**/*.ipp",
+    ]),
+    defines = [
+        "ASIO_STANDALONE",
+    ] + select({
+        # xclang x86_64-pc-windows-msvc uses clang GNU driver mode, which defines
+        # _MSC_VER without _MT; force ASIO_HAS_THREADS=1 so Asio never silently
+        # degrades to null_mutex / null_tss_ptr on Windows.
+        "@platforms//os:windows": ["ASIO_HAS_THREADS=1"],
+        "//conditions:default": [],
+    }),
+    includes = ["asio/include"],
+    visibility = ["//visibility:public"],
+)

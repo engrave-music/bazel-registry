@@ -10,7 +10,8 @@
     "github:chriskohlhoff/asio"
   ],
   "versions": [
-    "1.36.0"
+    "1.36.0",
+    "1.36.0.bcr.1"
   ],
   "yanked_versions": {}
 }

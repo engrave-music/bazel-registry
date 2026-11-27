@@ -25,7 +25,7 @@ common --registry=https://bcr.bazel.build/
 | `xclang` | `23.1.5.2` | Hermetic LLVM/Clang C++23 toolchains & SDKs |
 | `dyn` | `0.1.0` | Lean C++23 fat-pointer trait objects (`engrave-music/dyn`) |
 | `amc` | `2.8.1` | Header-only C++ containers/utilities |
-| `asio` | `1.36.0` | Standalone Asio (`ASIO_STANDALONE`) |
+| `asio` | `1.36.0.bcr.1` | Standalone Asio (`ASIO_STANDALONE`, `ASIO_HAS_THREADS=1` on Windows) |
 | `glaze` | `9.1.0` | Header-only JSON/binary serialization |
 | `gtest` | `1.17.0` | Zero-dep single-TU GoogleTest + GoogleMock |
 | `gtl` | `1.3.1` | Header-only B-tree & flat hash containers |

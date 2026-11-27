@@ -1,0 +1,7 @@
+module(
+    name = "asio",
+    version = "1.36.0.bcr.1",
+)
+
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_cc", version = "0.2.28")

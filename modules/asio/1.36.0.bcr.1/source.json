@@ -1,0 +1,8 @@
+{
+  "integrity": "sha256-AxCnayfhhU8J9pazDeV9xJC14bF/rtHrjJookflW5Ss=",
+  "overlay": {
+    "BUILD.bazel": "sha256-ZIhtLdsBQwcG9P59t1tbStBOw3i7x4dXaWcSHuhnNrY="
+  },
+  "strip_prefix": "asio-asio-1-36-0",
+  "url": "https://github.com/chriskohlhoff/asio/archive/refs/tags/asio-1-36-0.tar.gz"
+}
