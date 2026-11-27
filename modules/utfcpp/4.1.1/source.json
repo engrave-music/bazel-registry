@@ -1,0 +1,8 @@
+{
+  "integrity": "sha256-HKaAFvCrwkFymY45zg2Pjit6JvdXmg/4XU4bmnrqVvg=",
+  "overlay": {
+    "BUILD.bazel": "sha256-b09XkmtgBXGivXSKbNSDtwK5w6Rl1zWt1y8ja0dHftI="
+  },
+  "strip_prefix": "utfcpp-4.1.1",
+  "url": "https://github.com/nemtrif/utfcpp/archive/refs/tags/v4.1.1.tar.gz"
+}

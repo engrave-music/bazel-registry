@@ -1,0 +1,53 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "no_freetype",
+    visibility = ["//visibility:private"],
+)
+
+label_flag(
+    name = "freetype",
+    build_setting_default = ":no_freetype",
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "no_freetype_selected",
+    flag_values = {":freetype": ":no_freetype"},
+)
+
+cc_library(
+    name = "harfbuzz",
+    srcs = ["src/harfbuzz.cc"],
+    hdrs = glob(
+        ["src/hb*.h"],
+        exclude = ["src/hb-ft.h"],
+    ) + select({
+        ":no_freetype_selected": [],
+        "//conditions:default": ["src/hb-ft.h"],
+    }),
+    copts = [
+        "-std=c++17",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-w",
+    ],
+    includes = ["src"],
+    local_defines = select({
+        ":no_freetype_selected": [],
+        "//conditions:default": ["HAVE_FREETYPE"],
+    }),
+    textual_hdrs = glob(
+        [
+            "src/**/*.cc",
+            "src/**/*.hh",
+            "src/**/*.h",
+        ],
+        exclude = ["src/harfbuzz.cc"],
+    ),
+    visibility = ["//visibility:public"],
+    deps = select({
+        ":no_freetype_selected": [],
+        "//conditions:default": [":freetype"],
+    }),
+)

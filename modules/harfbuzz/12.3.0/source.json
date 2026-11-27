@@ -1,0 +1,8 @@
+{
+  "integrity": "sha256-hmDr08J9lAf8hDO10XK6+6XwMXywu0M58o5TcMk9Qrc=",
+  "overlay": {
+    "BUILD.bazel": "sha256-8Uy5x3H23RHjBvExBgCLc7PWTjRm/0AOgPYS6KEcB20="
+  },
+  "strip_prefix": "harfbuzz-12.3.0",
+  "url": "https://github.com/harfbuzz/harfbuzz/releases/download/12.3.0/harfbuzz-12.3.0.tar.xz"
+}

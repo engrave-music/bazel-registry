@@ -1,0 +1,47 @@
+# engrave-music/bazel-registry
+
+Bazel Central Registry (BCR)-compatible module registry for `engrave` and `engrave-mcp`.
+
+## Usage
+
+Add the registry before the official BCR in `.bazelrc` so pinned modules take precedence while core Bazel modules (`rules_cc`, `platforms`, `bazel_skylib`, `apple_support`) continue to resolve from `bcr.bazel.build`:
+
+```text
+common --registry=https://raw.githubusercontent.com/engrave-music/bazel-registry/main
+common --registry=https://bcr.bazel.build/
+```
+
+For local testing against a checkout:
+
+```text
+common --registry=file:///path/to/bazel-registry
+common --registry=https://bcr.bazel.build/
+```
+
+## Modules
+
+| Module | Version | Notes |
+| --- | --- | --- |
+| `xclang` | `23.1.5.2` | Hermetic LLVM/Clang C++23 toolchains & SDKs |
+| `dyn` | `0.1.0` | Lean C++23 fat-pointer trait objects (`engrave-music/dyn`) |
+| `amc` | `2.8.1` | Header-only C++ containers/utilities |
+| `asio` | `1.36.0` | Standalone Asio (`ASIO_STANDALONE`) |
+| `glaze` | `9.1.0` | Header-only JSON/binary serialization |
+| `gtest` | `1.17.0` | Zero-dep single-TU GoogleTest + GoogleMock |
+| `gtl` | `1.3.1` | Header-only B-tree & flat hash containers |
+| `harfbuzz` | `12.3.0` | Text shaping (`-fno-exceptions -fno-rtti`; optional `--@harfbuzz//:freetype` flag) |
+| `lame` | `3.100` | MP3 encoder (`-fno-exceptions`, `x86_64`-gated `-msse2`) |
+| `libflac` | `1.4.3` | FLAC codec (pure-C targets `-fno-exceptions`, `x86_64`-gated SIMD) |
+| `libopus` | `1.5.2` | Opus codec (`-fno-exceptions`, `x86_64`-gated RTCD/SIMD) |
+| `libopusenc` | `0.2.1` | Opus file encoder (`-fno-exceptions`, depends on `libopus`) |
+| `pugixml` | `1.15` | XML parser/DOM (`PUGIXML_NO_EXCEPTIONS`, `-fno-exceptions`) |
+| `unordered_dense` | `5.3.3` | Header-only fast hash map/set |
+| `utfcpp` | `4.1.1` | Header-only UTF-8/16/32 utilities |
+
+## Validation
+
+Run the schema and overlay SRI integrity check:
+
+```bash
+python3 scripts/validate_registry.py
+```

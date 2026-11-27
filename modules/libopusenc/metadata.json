@@ -1,0 +1,16 @@
+{
+  "homepage": "https://opus-codec.org/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:xiph/libopusenc"
+  ],
+  "versions": [
+    "0.2.1"
+  ],
+  "yanked_versions": {}
+}

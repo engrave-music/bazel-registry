@@ -1,0 +1,9 @@
+{
+  "integrity": "sha256-ZcHS94ufL7IAgsOMvkfJUa1YOTRYduRpQWEu6H+afOE=",
+  "overlay": {
+    "BUILD.bazel": "sha256-WtBdJ/4QAaxOP25bBIZG5+lT7xJIl2w5tHYG+NK1qrQ=",
+    "config_include/config.h": "sha256-x4oFbrnnFHsM4/B1jkpT1xUJEDeySiMpjYSvpoOVOsI="
+  },
+  "strip_prefix": "opus-1.5.2",
+  "url": "https://github.com/xiph/opus/releases/download/v1.5.2/opus-1.5.2.tar.gz"
+}

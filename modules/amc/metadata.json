@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/AmadeusITGroup/amc",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:AmadeusITGroup/amc"
+  ],
+  "versions": [
+    "2.8.1"
+  ],
+  "yanked_versions": {}
+}

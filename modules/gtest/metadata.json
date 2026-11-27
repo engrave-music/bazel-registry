@@ -1,0 +1,16 @@
+{
+  "homepage": "https://google.github.io/googletest/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:google/googletest"
+  ],
+  "versions": [
+    "1.17.0"
+  ],
+  "yanked_versions": {}
+}

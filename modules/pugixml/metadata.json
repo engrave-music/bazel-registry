@@ -1,0 +1,16 @@
+{
+  "homepage": "https://pugixml.org/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:zeux/pugixml"
+  ],
+  "versions": [
+    "1.15"
+  ],
+  "yanked_versions": {}
+}

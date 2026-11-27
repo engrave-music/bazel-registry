@@ -1,0 +1,9 @@
+{
+  "integrity": "sha256-3f42yrhzeUA4riwSEFV600hXpLa9xRV4XR2p4XWx2h4=",
+  "overlay": {
+    "BUILD.bazel": "sha256-+9Artfv5TLeCpgf1zamCQxLw8wJV41A3XayTMLSkp1s=",
+    "config_include/config.h": "sha256-e69z+/8RZ9vVeqAZy3JyFbWUFEmnw/BOSyHdBKXdpKQ="
+  },
+  "strip_prefix": "lame-3.100",
+  "url": "https://downloads.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz"
+}

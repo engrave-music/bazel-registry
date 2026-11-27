@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/greg7mdp/gtl",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:greg7mdp/gtl"
+  ],
+  "versions": [
+    "1.3.1"
+  ],
+  "yanked_versions": {}
+}

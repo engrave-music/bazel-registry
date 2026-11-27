@@ -1,0 +1,16 @@
+{
+  "homepage": "https://think-async.com/Asio/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:chriskohlhoff/asio"
+  ],
+  "versions": [
+    "1.36.0"
+  ],
+  "yanked_versions": {}
+}

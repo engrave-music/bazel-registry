@@ -1,0 +1,8 @@
+{
+  "integrity": "sha256-hiYF7yFCTGySiBqsTPjwnDq9kcgFiERsg4klgyKOymc=",
+  "overlay": {
+    "BUILD.bazel": "sha256-6/RVobS/np74NI9OFv8nwqio258A5DP/KmTYWS1D2TY="
+  },
+  "strip_prefix": "unordered_dense-5.3.3",
+  "url": "https://github.com/martinus/unordered_dense/archive/refs/tags/v5.3.3.tar.gz"
+}

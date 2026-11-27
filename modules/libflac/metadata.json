@@ -1,0 +1,16 @@
+{
+  "homepage": "https://xiph.org/flac/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:xiph/flac"
+  ],
+  "versions": [
+    "1.4.3"
+  ],
+  "yanked_versions": {}
+}

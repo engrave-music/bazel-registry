@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/clice-io/bazel",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:clice-io/bazel"
+  ],
+  "versions": [
+    "23.1.5.2"
+  ],
+  "yanked_versions": {}
+}

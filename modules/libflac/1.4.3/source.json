@@ -1,0 +1,9 @@
+{
+  "integrity": "sha256-bFjmnNIjSPRBuGEJK4JeWR0Lgi4QbebrDuTQXScgW3A=",
+  "overlay": {
+    "BUILD.bazel": "sha256-2JkRn4+W9H2ckouwFz0t5Do9X+9DXhYV3AAPgaAa7sg=",
+    "config_include/config.h": "sha256-xDoYs2TM7IzruvZtNEStha+UTPRTJt4BxuJRL4592tQ="
+  },
+  "strip_prefix": "flac-1.4.3",
+  "url": "https://github.com/xiph/flac/releases/download/1.4.3/flac-1.4.3.tar.xz"
+}

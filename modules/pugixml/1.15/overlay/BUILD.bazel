@@ -1,0 +1,17 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "pugixml",
+    srcs = ["src/pugixml.cpp"],
+    hdrs = [
+        "src/pugiconfig.hpp",
+        "src/pugixml.hpp",
+    ],
+    copts = [
+        "-fno-exceptions",
+        "-w",
+    ],
+    defines = ["PUGIXML_NO_EXCEPTIONS"],
+    includes = ["src"],
+    visibility = ["//visibility:public"],
+)

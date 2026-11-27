@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/stephenberry/glaze",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:stephenberry/glaze"
+  ],
+  "versions": [
+    "9.1.0"
+  ],
+  "yanked_versions": {}
+}

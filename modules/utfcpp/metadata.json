@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/nemtrif/utfcpp",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:nemtrif/utfcpp"
+  ],
+  "versions": [
+    "4.1.1"
+  ],
+  "yanked_versions": {}
+}

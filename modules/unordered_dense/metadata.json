@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/martinus/unordered_dense",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:martinus/unordered_dense"
+  ],
+  "versions": [
+    "5.3.3"
+  ],
+  "yanked_versions": {}
+}

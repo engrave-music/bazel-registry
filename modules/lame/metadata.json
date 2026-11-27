@@ -1,0 +1,14 @@
+{
+  "homepage": "https://lame.sourceforge.io/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [],
+  "versions": [
+    "3.100"
+  ],
+  "yanked_versions": {}
+}

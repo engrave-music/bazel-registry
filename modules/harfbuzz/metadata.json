@@ -1,0 +1,16 @@
+{
+  "homepage": "https://harfbuzz.github.io/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:harfbuzz/harfbuzz"
+  ],
+  "versions": [
+    "12.3.0"
+  ],
+  "yanked_versions": {}
+}

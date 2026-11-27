@@ -1,0 +1,8 @@
+{
+  "integrity": "sha256-QNTslCIX3MhKnr4qaFhK2n1KM6julYdVdjJ46hxeGP8=",
+  "overlay": {
+    "BUILD.bazel": "sha256-DoNcLugeCZuvi7+SgfQJOjckiHuFB85e3kRTEExEWd4="
+  },
+  "strip_prefix": "googletest-1.17.0",
+  "url": "https://github.com/google/googletest/archive/refs/tags/v1.17.0.zip"
+}

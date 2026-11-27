@@ -1,0 +1,8 @@
+{
+  "integrity": "sha256-HArcal3q8HhT0WYBtttsxmIYigccIvCObeBOG+pvODA=",
+  "overlay": {
+    "BUILD.bazel": "sha256-ECSV5iuoZEGRQS7S7qKnD3e33SBOetZi4q8E0rljSCc="
+  },
+  "strip_prefix": "amc-2.8.1",
+  "url": "https://github.com/AmadeusITGroup/amc/archive/refs/tags/v2.8.1.tar.gz"
+}

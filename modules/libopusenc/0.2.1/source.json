@@ -1,0 +1,9 @@
+{
+  "integrity": "sha256-VpUqkm/5YsYqRotDzIUGwGm9p2fK3k3JKCS3Tt1XDWg=",
+  "overlay": {
+    "BUILD.bazel": "sha256-BaNBItq/Dv/KCPcoggXHMm9rb5/G94MLjRFgzJyAxZs=",
+    "config_include/config.h": "sha256-A1wklnw/jkIyjf5bnjAiSmz+C8aW9IC7BvTfoL+JsII="
+  },
+  "strip_prefix": "libopusenc-0.2.1",
+  "url": "https://github.com/xiph/libopusenc/archive/v0.2.1.tar.gz"
+}

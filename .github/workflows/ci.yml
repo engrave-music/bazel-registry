@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry schema and overlay SRI hashes
+        run: python3 scripts/validate_registry.py
+
+  smoke-build:
+    needs: validate-schema
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: "@xclang//platforms:x86_64-unknown-linux-gnu"
+          - os: ubuntu-latest
+            platform: "@xclang//platforms:aarch64-unknown-linux-gnu"
+          - os: windows-latest
+            platform: "@xclang//platforms:x86_64-pc-windows-msvc"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: bazel-contrib/setup-bazel@0.12.0
+        with:
+          bazelisk-cache: true
+          repository-cache: true
+      - name: Smoke build registry modules
+        shell: bash
+        run: |
+          SMOKE_DIR="$(mktemp -d)"
+          cp .bazelversion "$SMOKE_DIR/.bazelversion"
+          cat > "$SMOKE_DIR/MODULE.bazel" << 'EOF'
+          module(name = "registry_smoke", version = "0.0.0")
+
+          bazel_dep(name = "xclang", version = "23.1.5.2")
+          xclang = use_extension("@xclang//bazel:extensions.bzl", "xclang")
+          xclang.windows_sdk(accept_license = True)
+
+          bazel_dep(name = "amc", version = "2.8.1")
+          bazel_dep(name = "asio", version = "1.36.0")
+          bazel_dep(name = "glaze", version = "9.1.0")
+          bazel_dep(name = "gtest", version = "1.17.0")
+          bazel_dep(name = "gtl", version = "1.3.1")
+          bazel_dep(name = "harfbuzz", version = "12.3.0")
+          bazel_dep(name = "lame", version = "3.100")
+          bazel_dep(name = "libflac", version = "1.4.3")
+          bazel_dep(name = "libopus", version = "1.5.2")
+          bazel_dep(name = "libopusenc", version = "0.2.1")
+          bazel_dep(name = "pugixml", version = "1.15")
+          bazel_dep(name = "unordered_dense", version = "5.3.3")
+          bazel_dep(name = "utfcpp", version = "4.1.1")
+          EOF
+          cat > "$SMOKE_DIR/BUILD.bazel" << 'EOF'
+          # Empty root package for external target smoke build.
+          EOF
+          REGISTRY_URI="$(python3 -c 'import pathlib; print(pathlib.Path.cwd().as_uri())')"
+          cd "$SMOKE_DIR"
+          bazel build \
+            --registry="$REGISTRY_URI" \
+            --registry="https://bcr.bazel.build/" \
+            --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1 \
+            --cxxopt=-std=c++23 \
+            --platforms="${{ matrix.platform }}" \
+            @amc//:amc \
+            @asio//:asio \
+            @glaze//:glaze \
+            @gtest//:gtest \
+            @gtl//:gtl \
+            @harfbuzz//:harfbuzz \
+            @lame//:lame \
+            @libflac//:libflac \
+            @libopus//:libopus \
+            @libopusenc//:libopusenc \
+            @pugixml//:pugixml \
+            @unordered_dense//:unordered_dense \
+            @utfcpp//:utfcpp
