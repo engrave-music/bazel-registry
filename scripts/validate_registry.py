@@ -88,6 +88,20 @@ def validate_registry(root: Path) -> list[str]:
                 f"{mod_name}/metadata.json versions {versions!r} != directories {dir_versions!r}"
             )
 
+        yanked = meta.get("yanked_versions")
+        if not isinstance(yanked, dict):
+            errors.append(f"{mod_name}/metadata.json yanked_versions must be a JSON object")
+        else:
+            for yver, reason in yanked.items():
+                if yver not in versions:
+                    errors.append(
+                        f"{mod_name}/metadata.json yanked_versions key {yver!r} not in versions {versions!r}"
+                    )
+                if not isinstance(reason, str) or not reason.strip():
+                    errors.append(
+                        f"{mod_name}/metadata.json yanked_versions[{yver!r}] must be a non-empty string"
+                    )
+
         for ver in dir_versions:
             ver_dir = mod_dir / ver
             mod_bazel = ver_dir / "MODULE.bazel"

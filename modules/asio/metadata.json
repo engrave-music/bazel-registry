@@ -13,5 +13,7 @@
     "1.36.0",
     "1.36.0.bcr.1"
   ],
-  "yanked_versions": {}
+  "yanked_versions": {
+    "1.36.0": "Omits ASIO_HAS_THREADS=1 on Windows under xclang GNU driver (missing _MT); use 1.36.0.bcr.1."
+  }
 }

@@ -10,7 +10,10 @@
     "github:engrave-music/dyn"
   ],
   "versions": [
-    "0.1.0"
+    "0.1.0",
+    "0.1.1"
   ],
-  "yanked_versions": {}
+  "yanked_versions": {
+    "0.1.0": "Fixed SmallBox inline std::launder, cross-trait handle binding, nested move-assignment UAF, temporary borrow guards, and incomplete reference parameter forwarding; use 0.1.1."
+  }
 }

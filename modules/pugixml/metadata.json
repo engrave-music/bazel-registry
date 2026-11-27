@@ -10,7 +10,10 @@
     "github:zeux/pugixml"
   ],
   "versions": [
-    "1.15"
+    "1.15",
+    "1.15.bcr.1"
   ],
-  "yanked_versions": {}
+  "yanked_versions": {
+    "1.15": "Compiled with -fno-exceptions / PUGIXML_NO_EXCEPTIONS, which is UB when user xml_writer callbacks throw across pugi::xml_document::save(); use 1.15.bcr.1."
+  }
 }

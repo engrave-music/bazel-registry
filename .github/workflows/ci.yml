@@ -25,10 +25,13 @@ jobs:
         include:
           - os: ubuntu-latest
             platform: "@xclang//platforms:x86_64-unknown-linux-gnu"
+            cmd: run
           - os: ubuntu-latest
             platform: "@xclang//platforms:aarch64-unknown-linux-gnu"
+            cmd: build
           - os: windows-latest
             platform: "@xclang//platforms:x86_64-pc-windows-msvc"
+            cmd: run
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -47,13 +50,15 @@ jobs:
           cat > "$SMOKE_DIR/MODULE.bazel" << 'EOF'
           module(name = "registry_smoke", version = "0.0.0")
 
+          bazel_dep(name = "platforms", version = "1.0.0")
+          bazel_dep(name = "rules_cc", version = "0.2.28")
           bazel_dep(name = "xclang", version = "23.1.5.2")
           xclang = use_extension("@xclang//bazel:extensions.bzl", "xclang")
           xclang.windows_sdk(accept_license = True)
 
           bazel_dep(name = "amc", version = "2.8.1")
           bazel_dep(name = "asio", version = "1.36.0.bcr.1")
-          bazel_dep(name = "dyn", version = "0.1.0")
+          bazel_dep(name = "dyn", version = "0.1.1")
           bazel_dep(name = "glaze", version = "9.1.0")
           bazel_dep(name = "gtest", version = "1.17.0")
           bazel_dep(name = "gtl", version = "1.3.1")
@@ -62,32 +67,109 @@ jobs:
           bazel_dep(name = "libflac", version = "1.4.3")
           bazel_dep(name = "libopus", version = "1.5.2")
           bazel_dep(name = "libopusenc", version = "0.2.1")
-          bazel_dep(name = "pugixml", version = "1.15")
+          bazel_dep(name = "pugixml", version = "1.15.bcr.1")
           bazel_dep(name = "unordered_dense", version = "5.3.3")
           bazel_dep(name = "utfcpp", version = "4.1.1")
           EOF
           cat > "$SMOKE_DIR/BUILD.bazel" << 'EOF'
-          # Empty root package for external target smoke build.
+          load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+          cc_binary(
+              name = "smoke_consumer",
+              srcs = ["smoke_consumer.cpp"],
+              linkopts = select({
+                  "@platforms//os:windows": ["-Wl,ws2_32.lib", "-Wl,mswsock.lib"],
+                  "//conditions:default": ["-lpthread"],
+              }),
+              deps = [
+                  "@amc//:amc",
+                  "@asio//:asio",
+                  "@dyn//:dyn",
+                  "@glaze//:glaze",
+                  "@gtest//:gtest",
+                  "@gtl//:gtl",
+                  "@harfbuzz//:harfbuzz",
+                  "@lame//:lame",
+                  "@libflac//:libflac",
+                  "@libopus//:libopus",
+                  "@libopusenc//:libopusenc",
+                  "@pugixml//:pugixml",
+                  "@unordered_dense//:unordered_dense",
+                  "@utfcpp//:utfcpp",
+              ],
+          )
+          EOF
+          cat > "$SMOKE_DIR/smoke_consumer.cpp" << 'EOF'
+          #include <amc/fixedcapacityvector.hpp>
+          #include <ankerl/unordered_dense.h>
+          #include <asio.hpp>
+          #include <dyn/dyn.h>
+          #include <glaze/glaze.hpp>
+          #include <gtest/gtest.h>
+          #include <gtl/btree.hpp>
+          #include <hb.h>
+          #include <lame/lame.h>
+          #include <FLAC/stream_encoder.h>
+          #include <opus.h>
+          #include <opus/opusenc.h>
+          #include <pugixml.hpp>
+          #include <utf8.h>
+
+          #include <stdexcept>
+          #include <string>
+
+          #ifndef ASIO_HAS_THREADS
+          #error "ASIO_HAS_THREADS must be enabled"
+          #endif
+          #ifdef PUGIXML_NO_EXCEPTIONS
+          #error "pugixml must allow exceptions to unwind across xml_writer"
+          #endif
+
+          struct IncompleteFwd;
+          using IncompleteRefFn = dyn::Ref<dyn::Fn<void(IncompleteFwd&)>>;
+          static_assert(sizeof(IncompleteRefFn) == 2 * sizeof(void*));
+
+          struct ThrowingWriter : pugi::xml_writer {
+              void write(const void*, size_t) override { throw std::runtime_error("stop"); }
+          };
+
+          int main() {
+              amc::FixedCapacityVector<int, 4> vec;
+              vec.push_back(1);
+              ankerl::unordered_dense::map<int, int> umap;
+              umap[1] = 2;
+              gtl::btree_map<int, int> bmap;
+              bmap[1] = 3;
+              std::string json = glz::write_json(bmap).value_or("");
+              bool valid_utf8 = utf8::is_valid(json.begin(), json.end());
+
+              pugi::xml_document doc;
+              doc.append_child("root").append_child("child");
+              bool caught = false;
+              try {
+                  ThrowingWriter writer;
+                  doc.save(writer);
+              } catch (const std::runtime_error&) {
+                  caught = true;
+              }
+
+              auto fn = dyn::SmallBox<dyn::FnOnce<int() noexcept>>::from([]() noexcept { return 0; });
+              auto* enc = FLAC__stream_encoder_new();
+              FLAC__stream_encoder_delete(enc);
+
+              return (valid_utf8 && caught && hb_version_string() && get_lame_short_version() &&
+                      opus_get_version_string() && ope_get_version_string() &&
+                      ::testing::UnitTest::GetInstance())
+                  ? (*std::move(fn))()
+                  : 1;
+          }
           EOF
           REGISTRY_URI="$(python3 -c 'import pathlib; print(pathlib.Path.cwd().as_uri())')"
           cd "$SMOKE_DIR"
-          bazel build \
+          bazel "${{ matrix.cmd }}" \
             --registry="$REGISTRY_URI" \
             --registry="https://bcr.bazel.build/" \
             --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1 \
             --cxxopt=-std=c++23 \
             --platforms="${{ matrix.platform }}" \
-            @amc//:amc \
-            @asio//:asio \
-            @dyn//:dyn \
-            @glaze//:glaze \
-            @gtest//:gtest \
-            @gtl//:gtl \
-            @harfbuzz//:harfbuzz \
-            @lame//:lame \
-            @libflac//:libflac \
-            @libopus//:libopus \
-            @libopusenc//:libopusenc \
-            @pugixml//:pugixml \
-            @unordered_dense//:unordered_dense \
-            @utfcpp//:utfcpp
+            //:smoke_consumer

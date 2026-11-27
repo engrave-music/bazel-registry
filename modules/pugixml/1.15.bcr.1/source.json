@@ -1,0 +1,8 @@
+{
+  "integrity": "sha256-ZVreV/pwP7QhwuuaARO1BkvdsUXUFd0fiMeTU9kNURo=",
+  "overlay": {
+    "BUILD.bazel": "sha256-JC2/D1imDri/g0rHgWmWFLOu8b0TVlJPQPo0q7jpoOw="
+  },
+  "strip_prefix": "pugixml-1.15",
+  "url": "https://github.com/zeux/pugixml/releases/download/v1.15/pugixml-1.15.tar.gz"
+}
