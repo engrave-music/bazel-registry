@@ -1,0 +1,8 @@
+{
+  "integrity": "sha256-2A3So4o3+APLm2rHsUvW503cO2VHgKg4C9+TUj/bQ4k=",
+  "overlay": {
+    "BUILD.bazel": "sha256-O014/CtzUWO0BJeDcDBd6GiEtUIGd374QnUjiXG5tkY="
+  },
+  "strip_prefix": "libpng-1.6.59",
+  "url": "https://download.sourceforge.net/libpng/libpng-1.6.59.tar.xz"
+}

@@ -1,0 +1,11 @@
+{
+  "integrity": "sha256-NrxPHMQTM1No7mVsQq/KZcWjmH6HaMwozxG6d154Wl8=",
+  "mirror_urls": [
+    "https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz"
+  ],
+  "overlay": {
+    "BUILD.bazel": "sha256-SAhJE4ro+/4E+eNHse+yyaf/6cWsdIBbEU7MZkmyyYo="
+  },
+  "strip_prefix": "freetype-2.14.3",
+  "url": "https://download-mirror.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz"
+}

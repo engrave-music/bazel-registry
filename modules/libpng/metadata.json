@@ -1,0 +1,16 @@
+{
+  "homepage": "https://www.libpng.org/pub/png/libpng.html",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:pnggroup/libpng"
+  ],
+  "versions": [
+    "1.6.59"
+  ],
+  "yanked_versions": {}
+}

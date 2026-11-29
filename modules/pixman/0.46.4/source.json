@@ -1,0 +1,10 @@
+{
+  "integrity": "sha256-0JxE68O9W+5wIcefki/o+y+1f3Mg9V6X/5kU0jRqWRw=",
+  "overlay": {
+    "BUILD.bazel": "sha256-ExViNxSaD4S/dHTQw2yeL0m4tZHvgIjGGnBXkpjtuEY=",
+    "config_include/pixman-config.h": "sha256-VaWhAIXwkTD7hR0l9uplG7LCMnLuEz9DZlr1U/C+2TQ=",
+    "config_include/pixman-version.h": "sha256-QNeTYV62usVJZZhCl+GIpVYcLiI1SL+DvWImYnqAy10="
+  },
+  "strip_prefix": "pixman-0.46.4",
+  "url": "https://cairographics.org/releases/pixman-0.46.4.tar.gz"
+}

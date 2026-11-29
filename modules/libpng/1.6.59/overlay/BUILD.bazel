@@ -1,0 +1,90 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+exports_files(["LICENSE"])
+
+copy_file(
+    name = "pnglibconf_h",
+    src = "scripts/pnglibconf.h.prebuilt",
+    out = "pnglibconf.h",
+)
+
+cc_library(
+    name = "libpng_private_hdrs",
+    hdrs = [
+        "png.h",
+        "pngconf.h",
+        "pngdebug.h",
+        "pnginfo.h",
+        "pngpriv.h",
+        "pngstruct.h",
+        ":pnglibconf_h",
+    ],
+    includes = ["."],
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "libpng",
+    srcs = [
+        "png.c",
+        "pngerror.c",
+        "pngget.c",
+        "pngmem.c",
+        "pngpread.c",
+        "pngread.c",
+        "pngrio.c",
+        "pngrtran.c",
+        "pngrutil.c",
+        "pngset.c",
+        "pngtrans.c",
+        "pngwio.c",
+        "pngwrite.c",
+        "pngwtran.c",
+        "pngwutil.c",
+    ] + select({
+        "@platforms//cpu:x86_64": [
+            "intel/filter_sse2_intrinsics.c",
+            "intel/intel_init.c",
+        ],
+        "@platforms//cpu:aarch64": [
+            "arm/arm_init.c",
+            "arm/filter_neon_intrinsics.c",
+            "arm/palette_neon_intrinsics.c",
+        ],
+        "//conditions:default": [],
+    }),
+    hdrs = [
+        "png.h",
+        "pngconf.h",
+        ":pnglibconf_h",
+    ],
+    copts = [
+        "-fno-exceptions",
+        "-w",
+    ],
+    implementation_deps = [
+        ":libpng_private_hdrs",
+        "@zlib",
+    ],
+    linkopts = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["-lm"],
+    }),
+    local_defines = select({
+        "@platforms//cpu:x86_64": ["PNG_INTEL_SSE_OPT=1"],
+        "@platforms//cpu:aarch64": ["PNG_ARM_NEON_OPT=2"],
+        "//conditions:default": [],
+    }) + select({
+        "@platforms//os:windows": ["_CRT_SECURE_NO_WARNINGS"],
+        "//conditions:default": [],
+    }),
+    strip_include_prefix = ".",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "png",
+    actual = ":libpng",
+    visibility = ["//visibility:public"],
+)

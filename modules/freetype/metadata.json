@@ -1,0 +1,16 @@
+{
+  "homepage": "https://freetype.org/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "https://gitlab.freedesktop.org/freetype/freetype"
+  ],
+  "versions": [
+    "2.14.3"
+  ],
+  "yanked_versions": {}
+}

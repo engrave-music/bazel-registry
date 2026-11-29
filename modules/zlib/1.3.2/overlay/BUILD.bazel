@@ -1,0 +1,70 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+exports_files(["LICENSE"])
+
+cc_library(
+    name = "zlib_private_hdrs",
+    hdrs = [
+        "crc32.h",
+        "deflate.h",
+        "gzguts.h",
+        "inffast.h",
+        "inffixed.h",
+        "inflate.h",
+        "inftrees.h",
+        "trees.h",
+        "zconf.h",
+        "zlib.h",
+        "zutil.h",
+    ],
+    includes = ["."],
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "zlib",
+    srcs = [
+        "adler32.c",
+        "compress.c",
+        "crc32.c",
+        "deflate.c",
+        "gzclose.c",
+        "gzlib.c",
+        "gzread.c",
+        "gzwrite.c",
+        "infback.c",
+        "inffast.c",
+        "inflate.c",
+        "inftrees.c",
+        "trees.c",
+        "uncompr.c",
+        "zutil.c",
+    ],
+    hdrs = [
+        "zconf.h",
+        "zlib.h",
+    ],
+    copts = [
+        "-fno-exceptions",
+        "-w",
+    ],
+    implementation_deps = [":zlib_private_hdrs"],
+    local_defines = select({
+        "@platforms//os:windows": [
+            "_CRT_NONSTDC_NO_WARNINGS",
+            "_CRT_SECURE_NO_WARNINGS",
+        ],
+        "//conditions:default": [
+            "HAVE_STDARG_H=1",
+            "HAVE_UNISTD_H=1",
+        ],
+    }),
+    strip_include_prefix = ".",
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "z",
+    actual = ":zlib",
+    visibility = ["//visibility:public"],
+)

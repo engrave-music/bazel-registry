@@ -1,0 +1,8 @@
+{
+  "integrity": "sha256-uzKaCizQJ00FUZ1hxmfAYuBpkNcuEl7i36jeZPARnRY=",
+  "overlay": {
+    "BUILD.bazel": "sha256-744EaiF80yxYaam+aUOOGuDZJBz3XXvP5m/W6dPb3b4="
+  },
+  "strip_prefix": "zlib-1.3.2",
+  "url": "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz"
+}

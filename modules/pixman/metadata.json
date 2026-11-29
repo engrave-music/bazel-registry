@@ -1,0 +1,16 @@
+{
+  "homepage": "https://www.pixman.org/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "https://gitlab.freedesktop.org/pixman/pixman"
+  ],
+  "versions": [
+    "0.46.4"
+  ],
+  "yanked_versions": {}
+}

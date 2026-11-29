@@ -1,0 +1,16 @@
+{
+  "homepage": "https://www.cairographics.org/",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "https://gitlab.freedesktop.org/cairo/cairo"
+  ],
+  "versions": [
+    "1.18.6"
+  ],
+  "yanked_versions": {}
+}
