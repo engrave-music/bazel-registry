@@ -24,6 +24,7 @@ common --registry=https://bcr.bazel.build/
 | --- | --- | --- |
 | `xclang` | `23.1.5.2` | Hermetic LLVM/Clang C++23 toolchains & SDKs |
 | `dyn` | `0.1.1` | Lean C++23 fat-pointer trait objects (`engrave-music/dyn`) |
+| `fluidsynth` | `2.3.3.engrave.1` | Minimal embedded SoundFont synth fork (`engrave-music/fluidsynth`; `NO_GLIB`, `NO_THREADS`, `EXTERN_VORBIS_SUPPORT`, runtime hooks) |
 | `amc` | `2.8.1` | Header-only C++ containers/utilities |
 | `asio` | `1.36.0.bcr.1` | Standalone Asio (`ASIO_STANDALONE`, `ASIO_HAS_THREADS=1` on Windows) |
 | `glaze` | `9.1.0` | Header-only JSON/binary serialization |
@@ -35,6 +36,7 @@ common --registry=https://bcr.bazel.build/
 | `libopus` | `1.5.2` | Opus codec (`-fno-exceptions`, `x86_64`-gated RTCD/SIMD) |
 | `libopusenc` | `0.2.1` | Opus file encoder (`-fno-exceptions`, depends on `libopus`) |
 | `pugixml` | `1.15.bcr.1` | XML parser/DOM (exceptions enabled for unwind-safe custom writers) |
+| `stb_vorbis` | `1.22` | Ogg Vorbis decoder (compiled `:stb_vorbis` and textual `:stb_vorbis_textual` / `:headers`) |
 | `unordered_dense` | `5.3.3` | Header-only fast hash map/set |
 | `utfcpp` | `4.1.1` | Header-only UTF-8/16/32 utilities |
 

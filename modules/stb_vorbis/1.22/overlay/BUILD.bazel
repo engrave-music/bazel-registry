@@ -1,0 +1,57 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+exports_files(["stb_vorbis.c"])
+
+cc_library(
+    name = "stb_vorbis_staged_hdr",
+    hdrs = ["stb_vorbis.h"],
+    include_prefix = "stb",
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "stb_vorbis_textual",
+    hdrs = ["stb_vorbis.h"],
+    includes = ["."],
+    linkopts = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["-lm"],
+    }),
+    textual_hdrs = [
+        "stb_vorbis.c",
+        "stb/stb_vorbis.c",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":stb_vorbis_staged_hdr"],
+)
+
+alias(
+    name = "headers",
+    actual = ":stb_vorbis_textual",
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "stb_vorbis",
+    srcs = ["stb_vorbis.c"],
+    hdrs = ["stb_vorbis.h"],
+    copts = [
+        "-fno-exceptions",
+        "-w",
+    ],
+    includes = ["."],
+    linkopts = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["-lm"],
+    }),
+    local_defines = select({
+        "@platforms//os:windows": ["_CRT_SECURE_NO_WARNINGS"],
+        "//conditions:default": [],
+    }),
+    textual_hdrs = [
+        "stb_vorbis.c",
+        "stb/stb_vorbis.c",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":stb_vorbis_staged_hdr"],
+)

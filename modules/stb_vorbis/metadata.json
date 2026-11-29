@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/nothings/stb",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:nothings/stb"
+  ],
+  "versions": [
+    "1.22"
+  ],
+  "yanked_versions": {}
+}

@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/engrave-music/fluidsynth",
+  "maintainers": [
+    {
+      "github": "engrave-music",
+      "name": "engrave-music"
+    }
+  ],
+  "repository": [
+    "github:engrave-music/fluidsynth"
+  ],
+  "versions": [
+    "2.3.3.engrave.1"
+  ],
+  "yanked_versions": {}
+}

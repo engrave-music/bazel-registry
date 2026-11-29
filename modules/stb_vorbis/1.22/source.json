@@ -1,0 +1,10 @@
+{
+  "integrity": "sha256-vphC0gc1PInAuXDWGAMP6YqUSrP+E3RTTLobjpNL/dc=",
+  "overlay": {
+    "BUILD.bazel": "sha256-KbZ6yHoDJCooRHtpW83xV5wPMrJJp2F8JgZQWyMv2wI=",
+    "stb/stb_vorbis.c": "sha256-F63J0ZtQW+rmzIGq3gfNwZVSkmafJManW29CEyu0S8s=",
+    "stb_vorbis.h": "sha256-nFu0NB9YxgSYfgn7AwJx4jChaB45COYBDxwwXQUtiqM="
+  },
+  "strip_prefix": "stb-1ee679ca2ef753a528db5ba6801e1067b40481b8",
+  "url": "https://github.com/nothings/stb/archive/1ee679ca2ef753a528db5ba6801e1067b40481b8.tar.gz"
+}
