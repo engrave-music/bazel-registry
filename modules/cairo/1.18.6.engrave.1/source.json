@@ -1,0 +1,10 @@
+{
+  "integrity": "sha256-HHZzCBdDN6dGlNoPPsBpwnFFIWOh70VAlkxQwwHxV9Q=",
+  "overlay": {
+    "BUILD.bazel": "sha256-hKJiT/myamCf4akaro2bWoGg3i/+C0Qpb8wa/ASjUaA=",
+    "config_include/config.h": "sha256-vn1/WeQMAWqSENTjUxMoVdoBvHN0y7jpbQPySSoF3Tk=",
+    "src/cairo-features.h": "sha256-znDBu2mzhxZamrHHs01Bt54ZHhpFkh5G+BsY32oW9Z0="
+  },
+  "strip_prefix": "cairo-1.18.6",
+  "url": "https://www.cairographics.org/releases/cairo-1.18.6.tar.xz"
+}

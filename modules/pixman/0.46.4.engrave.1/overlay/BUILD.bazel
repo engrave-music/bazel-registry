@@ -1,0 +1,130 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+exports_files(["COPYING"])
+
+PIXMAN_COMMON_COPTS = [
+    "-fno-exceptions",
+    "-fno-strict-aliasing",
+    "-ftrapping-math",
+    "-w",
+] + select({
+    "@platforms//os:windows": [],
+    "//conditions:default": ["-fvisibility=hidden"],
+})
+
+PIXMAN_LOCAL_DEFINES = [
+    "HAVE_CONFIG_H",
+] + select({
+    "@platforms//os:windows": [
+        "_CRT_NONSTDC_NO_WARNINGS",
+        "_CRT_SECURE_NO_WARNINGS",
+    ],
+    "//conditions:default": [],
+})
+
+cc_library(
+    name = "pixman_private_hdrs",
+    hdrs = [
+        "config_include/pixman-config.h",
+        "config_include/pixman-version.h",
+    ] + glob(["pixman/**/*.h"]),
+    includes = [
+        "config_include",
+        "pixman",
+    ],
+    textual_hdrs = [
+        "pixman/pixman-access.c",
+        "pixman/pixman-edge.c",
+        "pixman/pixman-region.c",
+    ],
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "pixman_version_hdr",
+    hdrs = ["config_include/pixman-version.h"],
+    strip_include_prefix = "config_include",
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "pixman_sse2",
+    srcs = ["pixman/pixman-sse2.c"],
+    copts = PIXMAN_COMMON_COPTS + ["-msse2"],
+    # Pixman SSE2/SSSE3 and fixed-point C paths rely on unaligned loads and signed shifts.
+    features = ["-ubsan"],
+    implementation_deps = [":pixman_private_hdrs"],
+    local_defines = PIXMAN_LOCAL_DEFINES,
+    target_compatible_with = ["@platforms//cpu:x86_64"],
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "pixman_ssse3",
+    srcs = ["pixman/pixman-ssse3.c"],
+    copts = PIXMAN_COMMON_COPTS + ["-mssse3"],
+    features = ["-ubsan"],
+    implementation_deps = [":pixman_private_hdrs"],
+    local_defines = PIXMAN_LOCAL_DEFINES,
+    target_compatible_with = ["@platforms//cpu:x86_64"],
+    visibility = ["//visibility:private"],
+)
+
+cc_library(
+    name = "pixman",
+    srcs = [
+        "pixman/pixman-access-accessors.c",
+        "pixman/pixman-access.c",
+        "pixman/pixman-arm.c",
+        "pixman/pixman-bits-image.c",
+        "pixman/pixman-combine-float.c",
+        "pixman/pixman-combine32.c",
+        "pixman/pixman-conical-gradient.c",
+        "pixman/pixman-edge-accessors.c",
+        "pixman/pixman-edge.c",
+        "pixman/pixman-fast-path.c",
+        "pixman/pixman-filter.c",
+        "pixman/pixman-general.c",
+        "pixman/pixman-glyph.c",
+        "pixman/pixman-gradient-walker.c",
+        "pixman/pixman-image.c",
+        "pixman/pixman-implementation.c",
+        "pixman/pixman-linear-gradient.c",
+        "pixman/pixman-matrix.c",
+        "pixman/pixman-mips.c",
+        "pixman/pixman-noop.c",
+        "pixman/pixman-ppc.c",
+        "pixman/pixman-radial-gradient.c",
+        "pixman/pixman-region16.c",
+        "pixman/pixman-region32.c",
+        "pixman/pixman-region64f.c",
+        "pixman/pixman-riscv.c",
+        "pixman/pixman-solid-fill.c",
+        "pixman/pixman-timer.c",
+        "pixman/pixman-trap.c",
+        "pixman/pixman-utils.c",
+        "pixman/pixman-x86.c",
+        "pixman/pixman.c",
+    ],
+    hdrs = ["pixman/pixman.h"],
+    copts = PIXMAN_COMMON_COPTS,
+    features = ["-ubsan"],
+    implementation_deps = [":pixman_private_hdrs"],
+    linkopts = select({
+        "@platforms//os:windows": [],
+        "//conditions:default": [
+            "-lm",
+            "-lpthread",
+        ],
+    }),
+    local_defines = PIXMAN_LOCAL_DEFINES,
+    strip_include_prefix = "pixman",
+    visibility = ["//visibility:public"],
+    deps = [":pixman_version_hdr"] + select({
+        "@platforms//cpu:x86_64": [
+            ":pixman_sse2",
+            ":pixman_ssse3",
+        ],
+        "//conditions:default": [],
+    }),
+)

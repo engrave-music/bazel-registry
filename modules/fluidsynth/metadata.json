@@ -10,7 +10,8 @@
     "github:engrave-music/fluidsynth"
   ],
   "versions": [
-    "2.3.3.engrave.1"
+    "2.3.3.engrave.1",
+    "2.3.3.engrave.2"
   ],
   "yanked_versions": {}
 }

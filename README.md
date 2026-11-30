@@ -23,12 +23,12 @@ common --registry=https://bcr.bazel.build/
 | Module | Version | Notes |
 | --- | --- | --- |
 | `xclang` | `23.1.5.2` | Hermetic LLVM/Clang C++23 toolchains & SDKs |
-| `base` | `0.1.0` | Zero-std C++23 vocabulary primitives (`engrave-music/base`) |
+| `base` | `0.1.1` | Zero-std C++23 vocabulary primitives (`engrave-music/base`) |
 | `dyn` | `0.1.1` | Lean C++23 fat-pointer trait objects (`engrave-music/dyn`) |
-| `fluidsynth` | `2.3.3.engrave.1` | Minimal embedded SoundFont synth fork (`engrave-music/fluidsynth`; `NO_GLIB`, `NO_THREADS`, `EXTERN_VORBIS_SUPPORT`, runtime hooks) |
+| `fluidsynth` | `2.3.3.engrave.2` | Minimal embedded SoundFont synth fork (`engrave-music/fluidsynth`; `NO_GLIB`, `NO_THREADS`, `EXTERN_VORBIS_SUPPORT`, runtime hooks) |
 | `amc` | `2.8.1` | Header-only C++ containers/utilities |
 | `asio` | `1.36.0.bcr.1` | Standalone Asio (`ASIO_STANDALONE`, `ASIO_HAS_THREADS=1` on Windows) |
-| `cairo` | `1.18.6` | Static hermetic 2D graphics (`image`, `png`, `pdf`, `svg`, `ft`; depends on `pixman`, `freetype`, `libpng`, `zlib`) |
+| `cairo` | `1.18.6.engrave.1` | Static hermetic 2D graphics (`image`, `png`, `pdf`, `svg`, `ft`; depends on `pixman`, `freetype`, `libpng`, `zlib`) |
 | `freetype` | `2.14.3` | Static hermetic font engine (`FT_CONFIG_OPTION_SYSTEM_ZLIB`, `FT_CONFIG_OPTION_USE_PNG`; depends on `libpng`, `zlib`) |
 | `glaze` | `9.1.0` | Header-only JSON/binary serialization |
 | `gtest` | `1.17.0` | Zero-dep single-TU GoogleTest + GoogleMock |
@@ -39,7 +39,7 @@ common --registry=https://bcr.bazel.build/
 | `libopus` | `1.5.2` | Opus codec (`-fno-exceptions`, `x86_64`-gated RTCD/SIMD) |
 | `libopusenc` | `0.2.1` | Opus file encoder (`-fno-exceptions`, depends on `libopus`) |
 | `libpng` | `1.6.59` | Static hermetic PNG codec (prebuilt `pnglibconf.h`, x86_64 SSE2 + aarch64 NEON; depends on `zlib`) |
-| `pixman` | `0.46.4` | Static hermetic pixel manipulation (x86_64 SSE2/SSSE3) |
+| `pixman` | `0.46.4.engrave.1` | Static hermetic pixel manipulation (x86_64 SSE2/SSSE3) |
 | `pugixml` | `1.15.bcr.1` | XML parser/DOM (exceptions enabled for unwind-safe custom writers) |
 | `stb_vorbis` | `1.22` | Ogg Vorbis decoder (compiled `:stb_vorbis` and textual `:stb_vorbis_textual` / `:headers`) |
 | `unordered_dense` | `5.3.3` | Header-only fast hash map/set |
