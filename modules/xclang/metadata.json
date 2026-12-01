@@ -10,7 +10,8 @@
     "github:clice-io/bazel"
   ],
   "versions": [
-    "23.1.5.2"
+    "23.1.5.2",
+    "23.1.6.1"
   ],
   "yanked_versions": {}
 }
