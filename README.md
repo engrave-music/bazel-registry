@@ -23,7 +23,7 @@ common --registry=https://bcr.bazel.build/
 | Module | Version | Notes |
 | --- | --- | --- |
 | `xclang` | `23.1.5.2` | Hermetic LLVM/Clang C++23 toolchains & SDKs |
-| `base` | `0.1.1` | Zero-std C++23 vocabulary primitives (`engrave-music/base`) |
+| `loia` | `0.7.1` | Zero-STL C++23 foundation library — Let's Overengineer It Again / LOIA Obviously Isn't Abseil (`engrave-music/loia`) |
 | `dyn` | `0.1.1` | Lean C++23 fat-pointer trait objects (`engrave-music/dyn`) |
 | `fluidsynth` | `2.3.3.engrave.2` | Minimal embedded SoundFont synth fork (`engrave-music/fluidsynth`; `NO_GLIB`, `NO_THREADS`, `EXTERN_VORBIS_SUPPORT`, runtime hooks) |
 | `amc` | `2.8.1` | Header-only C++ containers/utilities |

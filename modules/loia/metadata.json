@@ -1,0 +1,16 @@
+{
+    "homepage": "https://github.com/engrave-music/loia",
+    "maintainers": [
+        {
+            "github": "engrave-music",
+            "name": "engrave-music"
+        }
+    ],
+    "repository": [
+        "github:engrave-music/loia"
+    ],
+    "versions": [
+        "0.7.1"
+    ],
+    "yanked_versions": {}
+}
