@@ -19,8 +19,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-SMOKE_FILES = ("BUILD.bazel", "smoke_consumer.cpp", "smoke_loia.cpp")
-ALL_TARGETS = ("//:smoke_consumer", "//:smoke_loia")
+SMOKE_FILES = ("BUILD.bazel", "smoke_consumer.cpp", "smoke_harfbuzz.cpp", "smoke_loia.cpp")
+ALL_TARGETS = ("//:smoke_consumer", "//:smoke_loia", "//:smoke_harfbuzz")
 
 
 def default_platform() -> str:

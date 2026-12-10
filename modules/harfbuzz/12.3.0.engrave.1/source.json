@@ -1,0 +1,14 @@
+{
+  "integrity": "sha256-hmDr08J9lAf8hDO10XK6+6XwMXywu0M58o5TcMk9Qrc=",
+  "overlay": {
+    "bazel/hb_loia_alloc.cpp": "sha256-y7cyfWS1qczGkBIbYl8QGuhqEfxjsD3XjrRNOioJn44=",
+    "bazel/hb_unity_aat.cc": "sha256-9OdaKMZNsX7Nh230NtlHKj9w0P2cVoqjYog0R/5zjc4=",
+    "bazel/hb_unity_core.cc": "sha256-BRqwLFCFvjbLBmEAr7U3Nc7vwZv5bc8T4F/O/4o1nSA=",
+    "bazel/hb_unity_ot.cc": "sha256-W1tiL4JukvacLuOrm2nwh/jYJh948POjWbdiUBwPgtg=",
+    "bazel/hb_unity_shapers.cc": "sha256-dK88pni84gsaVw5Alh3PmUfj4RIP2BMQaggqjM4Q2mM=",
+    "BUILD.bazel": "sha256-SxyvfyvGNW6Jf4Jgqy0dMLrJAXkKLFBuRmxEInbmZHY=",
+    "modules/harfbuzz.cppm": "sha256-ieT92LAnEeRu9Twh2inUSdSzXgRoe28AsliDNG1dVk0="
+  },
+  "strip_prefix": "harfbuzz-12.3.0",
+  "url": "https://github.com/harfbuzz/harfbuzz/releases/download/12.3.0/harfbuzz-12.3.0.tar.xz"
+}

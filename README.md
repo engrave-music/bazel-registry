@@ -33,7 +33,7 @@ common --registry=https://bcr.bazel.build/
 | `glaze` | `9.1.0` | Header-only JSON/binary serialization |
 | `gtest` | `1.17.0` | Zero-dep single-TU GoogleTest + GoogleMock |
 | `gtl` | `1.3.1` | Header-only B-tree & flat hash containers |
-| `harfbuzz` | `12.3.0` | Text shaping (`-fno-exceptions -fno-rtti`; optional `--@harfbuzz//:freetype` flag) |
+| `harfbuzz` | `12.3.0.engrave.1` | Trimmed OpenType + AAT text shaping (5 balanced unity TUs + `hb-ft.cc`, `loia.alloc` custom allocator, `export module harfbuzz;` RAII facade; optional `--@harfbuzz//:freetype` flag) |
 | `lame` | `3.100` | MP3 encoder (`-fno-exceptions`, `x86_64`-gated `-msse2`) |
 | `libflac` | `1.4.3` | FLAC codec (pure-C targets `-fno-exceptions`, `x86_64`-gated SIMD) |
 | `libopus` | `1.5.2` | Opus codec (`-fno-exceptions`, `x86_64`-gated RTCD/SIMD) |

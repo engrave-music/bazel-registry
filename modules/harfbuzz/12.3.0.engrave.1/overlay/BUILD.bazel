@@ -1,0 +1,209 @@
+load("@loia//bazel:cc_modules.bzl", "cc_module_library", "cc_module_test")
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "no_freetype",
+    visibility = ["//visibility:private"],
+)
+
+label_flag(
+    name = "freetype",
+    build_setting_default = ":no_freetype",
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "no_freetype_selected",
+    flag_values = {":freetype": ":no_freetype"},
+)
+
+# Balanced 5-way unity compilation (+ conditional src/hb-ft.cc = 6 TUs total)
+# replacing both the single 55s src/harfbuzz.cc amalgamation and a 40-TU split
+# that re-parsed heavy OpenType headers 40x. Keeps full OpenType + AAT shaping
+# (GSUB/GPOS/GDEF, morx/kerx/trak/kern including format-2 kerning, CFF/CFF2
+# glyph extents for fallback mark positioning on OTF fonts such as
+# Edwin/Bravura/Leland, all complex script shapers, fallback mark positioning,
+# fractions, UCD, thread-safety) and FreeType integration, while dropping
+# unreachable subsystems (subsetter, variations, color, draw/paint/outline,
+# math, meta, metrics, name, style, buffer serialize/verify, fallback shaper,
+# and platform/external backends).
+_HB_CORE_SRCS = [
+    "src/hb-ot-layout.cc",
+    "bazel/hb_unity_aat.cc",
+    "bazel/hb_unity_core.cc",
+    "bazel/hb_unity_ot.cc",
+    "bazel/hb_unity_shapers.cc",
+]
+
+# Upstream .cc units textually included by bazel/hb_unity_*.cc (declared in
+# textual_hdrs so Bazel's sandbox stages them cleanly without upstream edits).
+_HB_UNITY_TEXTUAL_SRCS = [
+    # AAT layout
+    "src/hb-aat-layout.cc",
+    "src/hb-aat-map.cc",
+    # Core runtime & UCD
+    "src/hb-blob.cc",
+    "src/hb-buffer.cc",
+    "src/hb-common.cc",
+    "src/hb-face.cc",
+    "src/hb-face-builder.cc",
+    "src/hb-font.cc",
+    "src/hb-map.cc",
+    "src/hb-number.cc",
+    "src/hb-set.cc",
+    "src/hb-shape.cc",
+    "src/hb-shape-plan.cc",
+    "src/hb-shaper.cc",
+    "src/hb-static.cc",
+    "src/hb-ucd.cc",
+    "src/hb-unicode.cc",
+    # OpenType face/font/CFF/shape
+    "src/hb-ot-cff1-table.cc",
+    "src/hb-ot-cff2-table.cc",
+    "src/hb-ot-face.cc",
+    "src/hb-ot-font.cc",
+    "src/hb-ot-map.cc",
+    "src/hb-ot-metrics.cc",
+    "src/hb-ot-shape.cc",
+    "src/hb-ot-shape-fallback.cc",
+    "src/hb-ot-shape-normalize.cc",
+    "src/hb-ot-tag.cc",
+    # OpenType complex script shapers
+    "src/hb-ot-shaper-arabic.cc",
+    "src/hb-ot-shaper-default.cc",
+    "src/hb-ot-shaper-hangul.cc",
+    "src/hb-ot-shaper-hebrew.cc",
+    "src/hb-ot-shaper-indic.cc",
+    "src/hb-ot-shaper-indic-table.cc",
+    "src/hb-ot-shaper-khmer.cc",
+    "src/hb-ot-shaper-myanmar.cc",
+    "src/hb-ot-shaper-syllabic.cc",
+    "src/hb-ot-shaper-thai.cc",
+    "src/hb-ot-shaper-use.cc",
+    "src/hb-ot-shaper-vowel-constraints.cc",
+]
+
+_HB_TRIM_DEFINES = [
+    "HB_CUSTOM_MALLOC",
+    "HB_DISABLE_DEPRECATED",
+    "HB_NO_BASE",
+    "HB_NO_BITMAP",
+    "HB_NO_BUFFER_MESSAGE",
+    "HB_NO_BUFFER_SERIALIZE",
+    "HB_NO_BUFFER_VERIFY",
+    "HB_NO_COLOR",
+    "HB_NO_DRAW",
+    "HB_NO_ERRNO",
+    "HB_NO_FACE_COLLECT_UNICODES",
+    "HB_NO_FALLBACK_SHAPE",
+    "HB_NO_GETENV",
+    "HB_NO_LAYOUT_COLLECT_GLYPHS",
+    "HB_NO_LAYOUT_FEATURE_PARAMS",
+    "HB_NO_LAYOUT_RARELY_USED",
+    "HB_NO_LAYOUT_UNUSED",
+    "HB_NO_MATH",
+    "HB_NO_META",
+    "HB_NO_METRICS",
+    "HB_NO_MMAP",
+    "HB_NO_NAME",
+    "HB_NO_OPEN",
+    "HB_NO_OT_FONT_GLYPH_NAMES",
+    "HB_NO_PAINT",
+    "HB_NO_SETLOCALE",
+    "HB_NO_STYLE",
+    "HB_NO_SUBSET_LAYOUT",
+    "HB_NO_VAR",
+    "HB_NO_VERTICAL",
+]
+
+_HB_EXCLUDED_PUBLIC_HDRS = [
+    "src/hb-cairo.h",
+    "src/hb-coretext.h",
+    "src/hb-directwrite.h",
+    "src/hb-ft.h",
+    "src/hb-gdi.h",
+    "src/hb-glib.h",
+    "src/hb-gobject*.h",
+    "src/hb-graphite2.h",
+    "src/hb-icu.h",
+    "src/hb-subset*.h",
+    "src/hb-uniscribe.h",
+]
+
+# Keep C++23 module targets free of target-local -fno-exceptions/-fno-rtti/-fPIC
+# so imported @loia BMIs always match the consuming workspace's C++ configuration.
+_STRICT_COPTS = [
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+]
+
+cc_module_library(
+    name = "hb_loia_alloc",
+    srcs = ["bazel/hb_loia_alloc.cpp"],
+    copts = _STRICT_COPTS,
+    visibility = ["//visibility:private"],
+    deps = [
+        "@loia//:alloc",
+        "@loia//:core",
+    ],
+)
+
+cc_library(
+    name = "harfbuzz_core",
+    srcs = _HB_CORE_SRCS + select({
+        ":no_freetype_selected": [],
+        "//conditions:default": ["src/hb-ft.cc"],
+    }),
+    hdrs = glob(
+        ["src/hb*.h"],
+        exclude = _HB_EXCLUDED_PUBLIC_HDRS,
+    ) + select({
+        ":no_freetype_selected": [],
+        "//conditions:default": ["src/hb-ft.h"],
+    }),
+    copts = [
+        "-std=c++17",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-threadsafe-statics",
+        "-fvisibility-inlines-hidden",
+        "-w",
+    ],
+    includes = ["src"],
+    local_defines = _HB_TRIM_DEFINES + select({
+        "@platforms//os:windows": [],
+        "//conditions:default": ["HAVE_PTHREAD"],
+    }) + select({
+        ":no_freetype_selected": [],
+        "//conditions:default": ["HAVE_FREETYPE"],
+    }),
+    textual_hdrs = glob([
+        "src/**/*.hh",
+    ]) + _HB_UNITY_TEXTUAL_SRCS + [
+        "src/hb-subset.h",
+        "src/hb-subset-serialize.h",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [":hb_loia_alloc"] + select({
+        ":no_freetype_selected": [],
+        "//conditions:default": [":freetype"],
+    }),
+)
+
+cc_module_library(
+    name = "harfbuzz",
+    copts = _STRICT_COPTS,
+    interface = "modules/harfbuzz.cppm",
+    local_defines = select({
+        ":no_freetype_selected": [],
+        "//conditions:default": ["HAVE_FREETYPE"],
+    }),
+    module_name = "harfbuzz",
+    two_phase = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":harfbuzz_core",
+        "@loia//:core",
+    ],
+)

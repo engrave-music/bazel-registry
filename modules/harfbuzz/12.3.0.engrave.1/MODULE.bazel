@@ -1,0 +1,8 @@
+module(
+    name = "harfbuzz",
+    version = "12.3.0.engrave.1",
+)
+
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_cc", version = "0.2.28")
+bazel_dep(name = "loia", version = "0.20.0")

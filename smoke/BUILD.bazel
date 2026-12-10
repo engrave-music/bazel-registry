@@ -41,3 +41,9 @@ cc_module_binary(
         "@loia//:xml",
     ],
 )
+
+cc_module_binary(
+    name = "smoke_harfbuzz",
+    srcs = ["smoke_harfbuzz.cpp"],
+    deps = ["@harfbuzz//:harfbuzz"],
+)
