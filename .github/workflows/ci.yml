@@ -78,6 +78,7 @@ jobs:
           PY
           cat "$SMOKE_DIR/MODULE.bazel"
           cat > "$SMOKE_DIR/BUILD.bazel" << 'EOF'
+          load("@loia//bazel:cc_modules.bzl", "cc_module_binary")
           load("@rules_cc//cc:defs.bzl", "cc_binary")
 
           cc_binary(
@@ -103,7 +104,6 @@ jobs:
                   "@libopus//:libopus",
                   "@libopusenc//:libopusenc",
                   "@libpng//:libpng",
-                  "@loia//:loia",
                   "@pixman//:pixman",
                   "@pugixml//:pugixml",
                   "@stb_vorbis//:stb_vorbis",
@@ -111,6 +111,12 @@ jobs:
                   "@utfcpp//:utfcpp",
                   "@zlib//:zlib",
               ],
+          )
+
+          cc_module_binary(
+              name = "smoke_loia",
+              srcs = ["smoke_loia.cpp"],
+              deps = ["@loia//:loia"],
           )
           EOF
           cat > "$SMOKE_DIR/smoke_consumer.cpp" << 'EOF'
@@ -133,7 +139,6 @@ jobs:
           #include <hb-ft.h>
           #include <lame/lame.h>
           #include <FLAC/stream_encoder.h>
-          #include <loia/loia.h>
           #include <opus.h>
           #include <opus/opusenc.h>
           #include <pixman.h>
@@ -162,9 +167,6 @@ jobs:
           };
 
           int main() {
-              loia::Optional<int> opt = 7;
-              if (!opt || *opt != 7) return 1;
-
               amc::FixedCapacityVector<int, 4> vec;
               vec.push_back(1);
               ankerl::unordered_dense::map<int, int> umap;
@@ -215,13 +217,30 @@ jobs:
                   : 1;
           }
           EOF
+          cat > "$SMOKE_DIR/smoke_loia.cpp" << 'EOF'
+          import loia;
+
+          int main() {
+              loia::Optional<int> opt = 7;
+              if (!opt || *opt != 7) return 1;
+              auto parsed = loia::parse_json(loia::format("{{\"v\":{}}}", *opt));
+              if (!parsed || (*parsed)["v"].i64_or(0) != 7) return 1;
+              return 0;
+          }
+          EOF
           REGISTRY_URI="$(python3 -c 'import pathlib; print(pathlib.Path.cwd().as_uri())')"
           cd "$SMOKE_DIR"
-          bazel "${{ matrix.cmd }}" \
-            --registry="$REGISTRY_URI" \
-            --registry="https://bcr.bazel.build/" \
-            --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1 \
-            --cxxopt=-std=c++23 \
-            --@harfbuzz//:freetype=@freetype \
-            --platforms="${{ matrix.platform }}" \
-            //:smoke_consumer
+          COMMON_FLAGS=(
+            --registry="$REGISTRY_URI"
+            --registry="https://bcr.bazel.build/"
+            --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
+            --cxxopt=-std=c++23
+            --@harfbuzz//:freetype=@freetype
+            --platforms="${{ matrix.platform }}"
+          )
+          if [ "${{ matrix.cmd }}" = "run" ]; then
+            bazel run "${COMMON_FLAGS[@]}" //:smoke_consumer
+            bazel run "${COMMON_FLAGS[@]}" //:smoke_loia
+          else
+            bazel build "${COMMON_FLAGS[@]}" //:smoke_consumer //:smoke_loia
+          fi
