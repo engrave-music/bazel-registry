@@ -30,7 +30,7 @@ jobs:
             platform: "@xclang//platforms:aarch64-unknown-linux-gnu"
             cmd: build
           - os: windows-latest
-            platform: "@xclang//platforms:x86_64-pc-windows-msvc"
+            platform: "@xclang//platforms:x86_64-w64-mingw32"
             cmd: run
     runs-on: ${{ matrix.os }}
     steps:

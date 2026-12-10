@@ -25,7 +25,7 @@ ALL_TARGETS = ("//:smoke_consumer", "//:smoke_loia")
 
 def default_platform() -> str:
     if os.name == "nt":
-        return "@xclang//platforms:x86_64-pc-windows-msvc"
+        return "@xclang//platforms:x86_64-w64-mingw32"
     return "@xclang//platforms:x86_64-unknown-linux-gnu"
 
 
@@ -109,8 +109,6 @@ def render_module_bazel(
         'bazel_dep(name = "platforms", version = "1.0.0")',
         'bazel_dep(name = "rules_cc", version = "0.2.28")',
         f'bazel_dep(name = "xclang", version = "{xclang_ver}")',
-        'xclang = use_extension("@xclang//bazel:extensions.bzl", "xclang")',
-        "xclang.windows_sdk(accept_license = True)",
         "",
     ]
     for name, ver in sorted(remaining.items()):
@@ -151,7 +149,7 @@ def main() -> int:
     parser.add_argument(
         "--platform",
         default=default_platform(),
-        help="Target Bazel platform (default: host platform, MSVC on Windows)",
+        help="Target Bazel platform (default: host platform, mingw32 on Windows)",
     )
     parser.add_argument(
         "--cmd",

@@ -5,7 +5,7 @@ cc_binary(
     name = "smoke_consumer",
     srcs = ["smoke_consumer.cpp"],
     linkopts = select({
-        "@platforms//os:windows": ["-Wl,ws2_32.lib", "-Wl,mswsock.lib"],
+        "@platforms//os:windows": ["-lws2_32", "-lmswsock"],
         "//conditions:default": ["-lpthread"],
     }),
     deps = [

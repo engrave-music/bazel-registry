@@ -54,7 +54,7 @@ Run the schema and overlay SRI integrity check:
 python scripts/validate_registry.py
 ```
 
-Run the full smoke build locally (uses persistent `.smoke/` workspace, auto-discovers shared `../engrave-mcp/build/.bazel_*_cache`, and defaults to `@xclang//platforms:x86_64-pc-windows-msvc` on Windows to match CI):
+Run the full smoke build locally (uses persistent `.smoke/` workspace, auto-discovers shared `../engrave-mcp/build/.bazel_*_cache`, and defaults to `@xclang//platforms:x86_64-w64-mingw32` on Windows to match CI):
 
 ```bash
 python scripts/smoke_test.py
