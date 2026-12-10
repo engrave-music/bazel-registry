@@ -1,0 +1,40 @@
+load("@loia//bazel:cc_modules.bzl", "cc_module_binary")
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "smoke_consumer",
+    srcs = ["smoke_consumer.cpp"],
+    linkopts = select({
+        "@platforms//os:windows": ["-Wl,ws2_32.lib", "-Wl,mswsock.lib"],
+        "//conditions:default": ["-lpthread"],
+    }),
+    deps = [
+        "@amc//:amc",
+        "@asio//:asio",
+        "@cairo//:cairo",
+        "@dyn//:dyn",
+        "@fluidsynth//:fluidsynth",
+        "@freetype//:freetype",
+        "@glaze//:glaze",
+        "@gtest//:gtest",
+        "@gtl//:gtl",
+        "@harfbuzz//:harfbuzz",
+        "@lame//:lame",
+        "@libflac//:libflac",
+        "@libopus//:libopus",
+        "@libopusenc//:libopusenc",
+        "@libpng//:libpng",
+        "@pixman//:pixman",
+        "@pugixml//:pugixml",
+        "@stb_vorbis//:stb_vorbis",
+        "@unordered_dense//:unordered_dense",
+        "@utfcpp//:utfcpp",
+        "@zlib//:zlib",
+    ],
+)
+
+cc_module_binary(
+    name = "smoke_loia",
+    srcs = ["smoke_loia.cpp"],
+    deps = ["@loia//:loia"],
+)

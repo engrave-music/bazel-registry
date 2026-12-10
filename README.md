@@ -23,7 +23,7 @@ common --registry=https://bcr.bazel.build/
 | Module | Version | Notes |
 | --- | --- | --- |
 | `xclang` | `23.1.6.1` | Hermetic LLVM/Clang C++23 toolchains & SDKs |
-| `loia` | `0.17.0` | Zero-STL C++23 foundation library — Let's Overengineer It Again / LOIA Obviously Isn't Abseil (`engrave-music/loia`) |
+| `loia` | `0.19.1` | Zero-STL C++23 foundation library — Let's Overengineer It Again / LOIA Obviously Isn't Abseil (`engrave-music/loia`) |
 | `dyn` | `0.1.1` | Lean C++23 fat-pointer trait objects (`engrave-music/dyn`) |
 | `fluidsynth` | `2.3.3.engrave.2` | Minimal embedded SoundFont synth fork (`engrave-music/fluidsynth`; `NO_GLIB`, `NO_THREADS`, `EXTERN_VORBIS_SUPPORT`, runtime hooks) |
 | `amc` | `2.8.1` | Header-only C++ containers/utilities |
@@ -46,10 +46,24 @@ common --registry=https://bcr.bazel.build/
 | `utfcpp` | `4.1.1` | Header-only UTF-8/16/32 utilities |
 | `zlib` | `1.3.2` | Static hermetic compression library (`:zlib`, alias `:z`) |
 
-## Validation
+## Validation & Local Workflow
 
 Run the schema and overlay SRI integrity check:
 
 ```bash
-python3 scripts/validate_registry.py
+python scripts/validate_registry.py
+```
+
+Run the full smoke build locally (uses persistent `.smoke/` workspace, auto-discovers shared `../engrave-mcp/build/.bazel_*_cache`, and defaults to `@xclang//platforms:x86_64-pc-windows-msvc` on Windows to match CI):
+
+```bash
+python scripts/smoke_test.py
+# Test an unreleased local checkout before tagging:
+python scripts/smoke_test.py --target //:smoke_loia --override loia=../loia
+```
+
+Publish a tagged module release (downloads the archive, computes SRI hash, updates `MODULE.bazel`/`source.json`/`metadata.json`/`README.md`, validates, and runs the smoke test):
+
+```bash
+python scripts/publish_module.py loia <version> --from-checkout ../loia
 ```
