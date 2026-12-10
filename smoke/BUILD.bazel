@@ -36,5 +36,8 @@ cc_binary(
 cc_module_binary(
     name = "smoke_loia",
     srcs = ["smoke_loia.cpp"],
-    deps = ["@loia//:loia"],
+    deps = [
+        "@loia//:loia",
+        "@loia//:xml",
+    ],
 )
