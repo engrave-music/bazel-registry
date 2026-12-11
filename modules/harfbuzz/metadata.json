@@ -10,8 +10,7 @@
     "github:harfbuzz/harfbuzz"
   ],
   "versions": [
-    "12.3.0",
-    "12.3.0.engrave.1"
+    "12.3.0"
   ],
   "yanked_versions": {}
 }
