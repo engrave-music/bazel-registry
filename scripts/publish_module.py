@@ -5,6 +5,9 @@ Examples:
     python scripts/publish_module.py loia 0.19.2
     python scripts/publish_module.py loia 0.19.2 --from-checkout E:/OSS/loia
     python scripts/publish_module.py loia 0.19.2 --skip-smoke
+
+After committing and pushing, wait for GitHub Actions with
+`python scripts/check_ci.py --wait`.
 """
 
 from __future__ import annotations
@@ -192,7 +195,16 @@ def main() -> int:
         if rc != 0:
             return rc
 
+    if args.skip_smoke or args.smoke_targets:
+        skipped = "--skip-smoke" if args.skip_smoke else "--smoke-target"
+        print(
+            f"WARNING: {skipped} was used, so not every smoke target was built. "
+            "Run the full `python scripts/smoke_test.py` before pushing; CI builds all targets.",
+            file=sys.stderr,
+        )
+
     print(f"Ready to commit {args.module}@{args.version} in {repo_root}")
+    print("After pushing, verify CI with: python scripts/check_ci.py --wait")
     return 0
 
 

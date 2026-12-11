@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Validate BCR schema, metadata, MODULE.bazel headers, and overlay SRI hashes."""
+"""Validate BCR schema, metadata, MODULE.bazel headers, overlay SRI hashes, and smoke wiring."""
 
 from __future__ import annotations
 
+import ast
 import base64
 import hashlib
 import json
@@ -17,6 +18,10 @@ MODULE_HEADER_RE = re.compile(
 )
 NAME_RE = re.compile(r'name\s*=\s*"([^"]+)"')
 VERSION_RE = re.compile(r'version\s*=\s*"([^"]+)"')
+TARGET_NAME_RE = re.compile(r'^\s*name\s*=\s*"([^"]+)"', re.M)
+EXTERNAL_REPO_RE = re.compile(r'"@([A-Za-z0-9_.\-]+)//')
+# Modules resolved from BCR rather than this registry.
+STANDARD_MODULES = frozenset({"bazel_skylib", "bazel_tools", "platforms", "rules_cc"})
 
 
 def sri_sha256(path: Path) -> str:
@@ -176,6 +181,73 @@ def validate_registry(root: Path) -> list[str]:
                     f"{mod_name}/{ver}/source.json defines overlay without overlay/ directory"
                 )
 
+    errors.extend(validate_smoke(root))
+    return errors
+
+
+def smoke_test_constants(path: Path) -> dict[str, tuple[str, ...]]:
+    """Read SMOKE_FILES and ALL_TARGETS from scripts/smoke_test.py without importing it."""
+    found: dict[str, tuple[str, ...]] = {}
+    for node in ast.parse(path.read_text(encoding="utf-8")).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+            if isinstance(target, ast.Name) and target.id in ("SMOKE_FILES", "ALL_TARGETS"):
+                found[target.id] = tuple(ast.literal_eval(node.value))
+    return found
+
+
+def non_yanked_modules(modules_dir: Path) -> set[str]:
+    names: set[str] = set()
+    for mod_dir in modules_dir.iterdir():
+        meta_path = mod_dir / "metadata.json"
+        if not meta_path.is_file():
+            continue
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        yanked = meta.get("yanked_versions") or {}
+        if any(v not in yanked for v in meta.get("versions") or []):
+            names.add(mod_dir.name)
+    return names
+
+
+def validate_smoke(root: Path) -> list[str]:
+    errors: list[str] = []
+    smoke_dir = root / "smoke"
+    smoke_py = root / "scripts" / "smoke_test.py"
+    build = smoke_dir / "BUILD.bazel"
+    if not smoke_py.is_file() or not build.is_file():
+        return [f"missing {smoke_py.relative_to(root)} or {build.relative_to(root)}"]
+
+    consts = smoke_test_constants(smoke_py)
+    for key in ("SMOKE_FILES", "ALL_TARGETS"):
+        if key not in consts:
+            errors.append(f"scripts/smoke_test.py: missing literal {key} tuple")
+    if errors:
+        return errors
+
+    listed = set(consts["SMOKE_FILES"])
+    on_disk = {p.name for p in smoke_dir.iterdir() if p.is_file() and p.suffix != ".md"}
+    for name in sorted(listed - on_disk):
+        errors.append(f"scripts/smoke_test.py SMOKE_FILES lists smoke/{name}, which does not exist")
+    for name in sorted(on_disk - listed):
+        errors.append(f"smoke/{name} is not listed in scripts/smoke_test.py SMOKE_FILES")
+
+    build_text = build.read_text(encoding="utf-8")
+    declared = set(TARGET_NAME_RE.findall(build_text))
+    for label in consts["ALL_TARGETS"]:
+        if not label.startswith("//:") or label[3:] not in declared:
+            errors.append(f"scripts/smoke_test.py ALL_TARGETS {label!r} is not declared in smoke/BUILD.bazel")
+    for name in sorted(declared - {label[3:] for label in consts["ALL_TARGETS"]}):
+        errors.append(f"smoke/BUILD.bazel target {name!r} is missing from scripts/smoke_test.py ALL_TARGETS")
+
+    available = non_yanked_modules(root / "modules")
+    for repo in sorted(set(EXTERNAL_REPO_RE.findall(build_text)) - STANDARD_MODULES):
+        if repo not in available:
+            errors.append(
+                f"smoke/BUILD.bazel references @{repo}, which has no non-yanked version under modules/"
+            )
     return errors
 
 
