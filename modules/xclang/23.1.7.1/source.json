@@ -1,0 +1,5 @@
+{
+  "integrity": "sha256-IwRVJClQuMgwIBK/vBvWjRVd9/bBCARdlqGFCK6S+L8=",
+  "strip_prefix": "xclang-bazel-23.1.7.1",
+  "url": "https://github.com/clice-io/bazel/releases/download/xclang-23.1.7.1/xclang-bazel-23.1.7.1.tar.gz"
+}
